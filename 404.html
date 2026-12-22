@@ -6,15 +6,16 @@
     <title>CULLINAN Menlyn</title>
     <script>
       // GitHub Pages serves this file for unknown paths. Restore the original
-      // route on the project page, then let the app render it.
-      var pathSegmentsToKeep = 1
+      // route, then let the app render it. Root custom domains keep no prefix.
+      var pathSegmentsToKeep = 0
       var locationRef = window.location
+      var kept = locationRef.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/')
       locationRef.replace(
         locationRef.protocol +
           '//' +
           locationRef.hostname +
           (locationRef.port ? ':' + locationRef.port : '') +
-          locationRef.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') +
+          kept +
           '/?/' +
           locationRef.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
           (locationRef.search ? '&' + locationRef.search.slice(1).replace(/&/g, '~and~') : '') +
